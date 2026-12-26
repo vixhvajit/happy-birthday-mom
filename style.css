@@ -109,6 +109,8 @@ footer p{display:inline-block;background:var(--sheet);border-radius:999px;paddin
 #mini[hidden]{display:none}
 #mini:hover{background:var(--day-soft)}
 
+html:not(.motion) :is(#kolam,#words,#us,#gave){min-block-size:100svh;padding-block:12svh 30svh}
+
 /* scroll story: only when scripting is on and motion is welcome */
 .motion .stick{position:sticky;inset-block-start:0;block-size:100svh;overflow:clip;display:grid;align-content:center}
 .motion #kolam{block-size:420svh}
