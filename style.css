@@ -1,0 +1,135 @@
+/* Hallmark · theme: custom · idea: "Her birthday falls in Margazhi, so the page is one Margazhi morning: kolam before dawn, lavender at sunrise" · vibe: "pre-dawn violet opening into lavender morning" · paper: lavender · accent: pumpkin-flower yellow, the flower set in a Margazhi kolam · faces: Arima, Anek Tamil, Kalam (teacher's pen only) · hero: a lavender field before sunrise · signature: a one-line kolam drawn by scrolling · copy: from the user's own words */
+/* Hallmark · waive 26b · two buttons, neither is a form control and none is ever disabled · every button on this page always works */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: R, field runs the whole page; kept every other surface plain */
+@font-face{font-family:'Anek Tamil';font-weight:300 700;font-display:swap;src:url('fonts/AnekTamil-tamil.woff2') format('woff2');unicode-range:U+0964-0965, U+0B82-0BFA, U+200C-200D, U+20B9, U+25CC}
+@font-face{font-family:'Anek Tamil';font-weight:300 700;font-display:swap;src:url('fonts/AnekTamil-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Arima';font-weight:400 700;font-display:swap;src:url('fonts/Arima-tamil.woff2') format('woff2');unicode-range:U+0964-0965, U+0B82-0BFA, U+200C-200D, U+20B9, U+25CC}
+@font-face{font-family:'Arima';font-weight:400 700;font-display:swap;src:url('fonts/Arima-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Kalam';font-weight:700;font-display:swap;src:url('fonts/Kalam-latin-700.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+:root{
+  --font-display:'Arima','Anek Tamil',serif; --font-body:'Anek Tamil',system-ui,sans-serif; --font-pen:'Kalam',cursive;
+  --night:#20143f; --night-ink:#f5efff; --night-soft:#d9ccf5;
+  --day:#d9cdf6; --day-ink:#28174a; --day-soft:#46336e;
+  --sheet:#f8f4ff; --rule:#cbbcec; --pen:#b3202f;
+  --yellow:#f6b93b; --yellow-deep:#e59d12; --yellow-ink:#2b1a05; --chalk:#fbf8ff; --lav:#9d7fe0;
+  /* sky keys read by app.js: night, violet hour, first light, morning */
+  --sky0t:#120b28; --sky0m:#291a4c; --sky0h:#5b407f;
+  --sky1t:#281a52; --sky1m:#4d3584; --sky1h:#a06a9e;
+  --sky2t:#a792dc; --sky2m:#ccbbf0; --sky2h:#f6d2d0;
+  --sky3t:#c6b7ef; --sky3m:#e0d6fa; --sky3h:#fff0dc;
+  --shadow:0 30px 70px -30px rgb(40 23 74 / .55);
+  --pad:clamp(1.25rem,5vw,4.5rem);
+}
+*{box-sizing:border-box;margin:0}
+html,body{overflow-x:clip}
+html{background:var(--night);-webkit-text-size-adjust:100%}
+body{font:400 clamp(1.125rem,1rem + .5vw,1.4rem)/1.5 var(--font-body);color:var(--night-ink)}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+h1,h2{font-family:var(--font-display);font-weight:700;line-height:1.06;letter-spacing:-.02em;overflow-wrap:break-word;min-width:0;text-wrap:balance}
+p{text-wrap:pretty}
+#field,#petals{position:fixed;inset:0;inline-size:100%;block-size:100%;pointer-events:none}
+#field{z-index:-1}#petals{z-index:5}
+.wrap{inline-size:100%;max-inline-size:80rem;margin-inline:auto;padding-inline:var(--pad)}
+section{position:relative}
+.night{color:var(--night-ink)}.day{color:var(--day-ink)}
+html:not(.gl) .night{background:var(--night)}
+html:not(.gl) .day{background:var(--day)}
+html:not(.gl) footer{background:var(--day)}
+
+.btn{font:600 1.15rem/1.2 var(--font-body);color:var(--yellow-ink);background:var(--yellow);border:0;border-radius:999px;padding:1rem 1.75rem;min-block-size:3.25rem;cursor:pointer;transition:background-color .2s,transform .2s}
+.btn:hover{background:var(--yellow-deep)}
+.btn:active{transform:translateY(2px)}
+:focus-visible{outline:3px solid var(--night-ink);outline-offset:4px;box-shadow:0 0 0 7px var(--night)}
+
+#open{min-block-size:100svh;padding-block:clamp(3.5rem,13svh,9rem) 40svh}
+#open h1{font-size:clamp(3rem,8.2vw,7.6rem);max-inline-size:11.5ch}
+.lead{max-inline-size:34ch;margin-block:1.4rem 2rem;color:var(--night-soft);font-size:1.15em}
+
+.kolam-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.5rem,5vw,5rem);align-items:center}
+.say{font:600 clamp(1.7rem,3.3vw,3.1rem)/1.16 var(--font-display);letter-spacing:-.015em;text-wrap:balance}
+.say+.say{margin-block-start:2rem}
+.stage{perspective:1100px}
+#kolam-svg{inline-size:min(100%,84svh);margin-inline:auto;overflow:visible}
+.dots{fill:var(--night-soft)}
+.powder,.line{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1}
+.powder{stroke:var(--lav);stroke-width:22;opacity:.28}
+.line{stroke:var(--chalk);stroke-width:8}
+.tip{fill:var(--yellow);opacity:0}
+.poo path{fill:var(--yellow);stroke:var(--yellow-deep);stroke-width:2.5}
+.heart{fill:var(--yellow-deep)}
+
+.word h2{font-size:clamp(5rem,23vw,24rem);line-height:.95;letter-spacing:-.045em}
+.word p{max-inline-size:26ch;margin-block-start:1rem;font-size:clamp(1.25rem,2vw,1.9rem);line-height:1.35}
+.ribbon{padding-inline:var(--pad);display:grid;gap:3rem;padding-block:4rem}
+html:not(.motion) .word h2{font-size:clamp(3.2rem,14vw,11rem)}
+
+#report{padding-block:9svh 18svh}
+.sheet{max-inline-size:56rem;margin-inline:auto;background:var(--sheet);color:var(--day-ink);border-radius:6px;padding:clamp(1.4rem,4.5vw,3.75rem);box-shadow:var(--shadow);transform-origin:50% 100%}
+.sheet h2{font-size:clamp(2rem,4vw,3.1rem);margin-block-end:1.4rem}
+table{inline-size:100%;border-collapse:collapse}
+th,td{text-align:start;padding:.6rem 0;border-block-end:1px solid var(--rule);vertical-align:baseline}
+thead th{font-weight:500;font-size:1rem;color:var(--day-soft)}
+tbody th{font-weight:500;inline-size:36%;padding-inline-end:1rem}
+.pen{display:inline-block;font:700 1.22em/1.25 var(--font-pen);color:var(--pen)}
+.remark{margin-block-start:1.6rem}
+
+.us-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(1.5rem,6vw,6rem);align-items:center}
+.arch{justify-self:end;block-size:min(82svh,46rem);aspect-ratio:774/1000;max-inline-size:100%;clip-path:inset(0 round 24rem 24rem 1rem 1rem)}
+.arch img{inline-size:100%;block-size:100%;object-fit:cover}
+#us h2{font-size:clamp(2.6rem,6.2vw,6rem);max-inline-size:8ch}
+
+#gave .wrap{max-inline-size:72rem}
+.lit{font:700 clamp(2.1rem,5.4vw,5rem)/1.12 var(--font-display);letter-spacing:-.02em;text-wrap:balance}
+.lit+.lit{margin-block-start:1.8rem;font-size:clamp(1.6rem,3.5vw,3.2rem);font-weight:600}
+
+#song{padding-block:14svh 30svh}
+.song-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(1.5rem,5vw,4.5rem);align-items:center}
+#song h2{font-size:clamp(3rem,6.6vw,6.2rem);line-height:1.15;letter-spacing:0}
+#song p{margin-block:1rem 1.8rem;max-inline-size:32ch}
+.screen{aspect-ratio:16/9;background:var(--night);border-radius:14px;overflow:clip;box-shadow:var(--shadow);display:grid}
+.screen iframe{inline-size:100%;block-size:100%;border:0;display:block}
+.screen a{color:var(--night-ink);place-self:center;padding:1rem;text-align:center}
+#player{display:grid;inline-size:100%;block-size:100%}
+
+#letter{padding-block:8svh 24svh}
+.note{max-inline-size:44rem;margin-inline:auto;background:var(--sheet);border-radius:6px;padding:clamp(1.6rem,6vw,4.5rem);box-shadow:var(--shadow);font-size:clamp(1.2rem,1.1rem + .6vw,1.55rem);line-height:1.55}
+.note h2{font-size:clamp(2.4rem,5vw,3.8rem);margin-block-end:1.2rem}
+.note p+p{margin-block-start:1.1em}
+.sign{font:700 1.7em/1.2 var(--font-display)}
+
+#finale{padding-block:7svh 12svh}
+#finale .wrap{display:grid;justify-items:center;gap:clamp(1.25rem,3svh,2.25rem)}
+#finale h2{font-size:clamp(2.7rem,min(7.4vw,13svh),7.2rem);text-align:center}
+.card{inline-size:min(100%,46rem,72svh);border-radius:16px;overflow:clip;box-shadow:var(--shadow);will-change:transform}
+footer{color:var(--day-ink);padding:0 var(--pad) 2rem;text-align:center}
+footer p{display:inline-block;background:var(--sheet);border-radius:999px;padding:.5rem 1.2rem;font-size:1rem}
+
+#mini{position:fixed;inset-block-end:1rem;inset-inline-end:1rem;z-index:6;font:500 1rem/1 var(--font-body);color:var(--night-ink);background:var(--night);border:1px solid var(--lav);border-radius:999px;padding:.9rem 1.2rem;min-block-size:2.75rem;cursor:pointer}
+#mini[hidden]{display:none}
+#mini:hover{background:var(--day-soft)}
+
+/* scroll story: only when scripting is on and motion is welcome */
+.motion .stick{position:sticky;inset-block-start:0;block-size:100svh;overflow:clip;display:grid;align-content:center}
+.motion #kolam{block-size:420svh}
+.motion #words{block-size:480svh}
+.motion #us{block-size:240svh}
+.motion #gave{block-size:300svh}
+.motion .says{display:grid}
+.motion .say{grid-area:1/1;align-self:center;margin:0}
+.motion .ribbon{display:flex;inline-size:max-content;gap:16vw;padding-block:0 14svh;will-change:transform}
+.motion .word{flex:none}
+.motion #gave .stick{padding-block-end:16svh}
+
+@media (max-width:760px){
+  .kolam-grid,.us-grid,.song-grid{grid-template-columns:minmax(0,1fr)}
+  .motion .say{align-self:end}
+  .motion .says{min-block-size:10.5rem}
+  #kolam-svg{inline-size:min(100%,52svh)}
+  .arch{justify-self:center;block-size:min(58svh,30rem)}
+  footer{text-align:start;padding-block-end:5.5rem}
+  #us h2{order:-1;text-align:center;max-inline-size:none;font-size:clamp(2.2rem,10vw,3.4rem)}
+  .motion .word h2{font-size:36vw}
+  tbody th{inline-size:40%;font-size:1.05rem}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none;transition:none}}
