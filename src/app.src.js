@@ -200,7 +200,9 @@ if(!calm){
   addEventListener('pointermove',()=>{rx(-pointer.y*7);ry(pointer.x*9)},{passive:true});
 }
 $$('img').forEach(i=>{const src=i.getAttribute('src');let n=0;const again=()=>{if(n++<4)setTimeout(()=>{i.src=src+'?r='+n},300*n)};i.addEventListener('error',again);if(i.complete&&i.src&&!i.naturalWidth&&i.loading!=='lazy')again()});
-$('#begin').onclick=()=>{play();lenis?lenis.scrollTo('#kolam',{duration:3.2}):$('#kolam').scrollIntoView()};
+const begin=()=>{play();lenis?lenis.scrollTo('#kolam',{duration:3.2}):$('#kolam').scrollIntoView()};
+$('#begin').onclick=begin;window.siteReady=true;
+if(window.earlyTap){$('#begin').textContent='Begin with your song';begin()}
 $('#shower').onclick=()=>shower(220);
 gsap.ticker.add(t=>{lenis?.raf(t*1000);draw?.(t);fall(t)});
 document.fonts.ready.then(()=>ScrollTrigger.refresh());
